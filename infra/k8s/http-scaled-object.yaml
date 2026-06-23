@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: amazing-rekha-295d7b218e-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-160bf0-coll-191e38ec7a6f4341b6345ad5deb647c0/ # e.g. /infallible-naveen-... amazing-rekha-295d7b218e/
+  scaleTargetRef:
+    name: amazing-rekha-295d7b218e-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: amazing-rekha-295d7b218e-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
